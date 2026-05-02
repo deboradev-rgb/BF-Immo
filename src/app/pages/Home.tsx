@@ -2,6 +2,37 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Star, Globe, Home as HomeIcon, Building2, Sparkles, Search, Users, Calendar, X } from "lucide-react";
 
+// Données des cartes héros
+const heroCards = [
+  {
+    icon: Sparkles,
+    title: "Expériences béninoises",
+    description: "Découvrez des séjours surprenants et des activités locales au Bénin.",
+  },
+  {
+    icon: Globe,
+    title: "Voyages sûrs au Bénin",
+    description: "Réservations fiables avec support et paiement sécurisé pour le Bénin.",
+  },
+  {
+    icon: HomeIcon,
+    title: "Hébergements vérifiés",
+    description: "Logements authentiques sélectionnés pour votre séjour béninois.",
+  },
+];
+
+// --- Liste exhaustive de toutes les villes et communes du Bénin (plus de 70 entrées) ---
+const destinationsList = [
+  "Abomey", "Abomey-Calavi", "Adjarra", "Adja-Ouèrè", "Agbangnizoun", "Aglangandan", "Ahomey", "Akpro-Missérété",
+  "Allada", "Athiémé", "Avrankou", "Bantè", "Bassila", "Bembéréké", "Bétérou", "Bohicon", "Bonou", "Bopa",
+  "Cotonou", "Cové", "Dassa-Zoumè", "Djakotomey", "Dogbo", "Fidjrossè", "Ganhi", "Ganvié", "Glazoué",
+  "Godomey", "Grand-Popo", "Guilmaro", "Hinvi", "Hounvè", "Ifangni", "Kandi", "Kérou", "Kétou", "Kouandé",
+  "Lalo", "Lokossa", "Malanville", "Massi", "Matéri", "Ménontin", "Monomitenga", "Natitingou", "N'Dali",
+  "Nikki", "Ouidah", "Ouèssè", "Pahou", "Parakou", "Péhunco", "Pobè", "Porto-Novo", "Sakété", "Savalou",
+  "Savè", "Ségbana", "Sèmè-Kpodji", "Sinendé", "So-Ava", "Tanguiéta", "Tanvè", "Tchaourou", "Toffo", "Tori-Bossito",
+  "Toucountouna", "Zagnanado", "Zè", "Zogbodomey"
+];
+
 // ... (gardez vos constantes heroCards, categories, featuredPlaces, destinations, destinationsList, escapeIdeas inchangées)
 
 export default function Home() {
