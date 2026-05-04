@@ -313,7 +313,7 @@ export default function Search() {
   };
 
   const PropertyCard = ({ property, showDescription = false }: { property: any; showDescription?: boolean }) => (
-    <div className="group cursor-pointer" onClick={() => navigate(`/property/${property.id}`)}>
+    <div className="group cursor-pointer" onClick={() => navigate(`/annonce/${property.id}`)}>
       <div className="relative overflow-hidden rounded-2xl">
         <img src={property.image} alt={property.title} className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" />
         <button className="absolute top-4 right-4 p-2 rounded-full bg-white/80 hover:bg-white transition-colors">
@@ -527,7 +527,7 @@ export default function Search() {
                   </div>
 
                   {/* Bouton recherche avec appel à performSearch */}
-                  <button onClick={() => { performSearch(); navigate("/search"); }} className="bg-[#00c9a7] text-[#0F2940] rounded-full p-4 hover:bg-[#00b892] transition-colors ml-0 sm:ml-2 mt-2 sm:mt-0">
+                  <button onClick={() => { performSearch(); navigate("/s/logements"); }} className="bg-[#00c9a7] text-[#0F2940] rounded-full p-4 hover:bg-[#00b892] transition-colors ml-0 sm:ml-2 mt-2 sm:mt-0">
                     <SearchIcon className="w-5 h-5" />
                   </button>
                 </div>

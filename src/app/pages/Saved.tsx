@@ -48,7 +48,7 @@ export default function Saved() {
         {savedPlaces.map((place) => (
           <button
             key={place.id}
-            onClick={() => navigate(`/property/${place.id}`)}
+            onClick={() => navigate(`/annonce/${place.id}`)}
             className="group w-full text-left rounded-3xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow"
           >
             <div className="relative">

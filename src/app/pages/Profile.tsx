@@ -17,19 +17,19 @@ const menuItems = [
     icon: Clock,
     label: "Mes réservations",
     description: "3 réservations actives",
-    path: "/trips",
+    path: "/mon-compte/reservations",
   },
   {
     icon: Heart,
     label: "Favoris",
     description: "12 logements sauvegardés",
-    path: "/saved",
+    path: "/favoris",
   },
   {
     icon: Home,
     label: "Devenir hôte",
     description: "Publiez votre bien",
-    path: "/become-host",
+    path: "/publier-annonce",
     highlight: true,
   },
   {
@@ -48,7 +48,7 @@ const menuItems = [
     icon: HelpCircle,
     label: "Centre d'aide",
     description: "FAQ et support",
-    path: "/help",
+    path: "/aide",
   },
 ];
 

@@ -151,7 +151,7 @@ export default function PropertyDetail() {
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-5 py-3 flex justify-between items-center">
           <button
-            onClick={() => navigate("/search")}
+            onClick={() => navigate("/s/logements")}
             className="w-9 h-9 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-all"
           >
             <ArrowLeft className="w-5 h-5 stroke-[#0F2940]" />

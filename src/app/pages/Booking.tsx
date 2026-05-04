@@ -92,7 +92,7 @@ export default function Booking() {
         <div className="max-w-3xl mx-auto px-5">
           <div className="flex items-center gap-4 py-4">
             <button
-              onClick={() => navigate(`/property/${id}`)}
+              onClick={() => navigate(`/annonce/${id}`)}
               className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-gray-200 transition-all hover:scale-105 active:scale-95"
             >
               <ArrowLeft className="w-5 h-5 stroke-[#0F2940]" />

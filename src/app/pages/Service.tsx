@@ -2,51 +2,53 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Search, Calendar, Users, X, Star, Heart, ChevronLeft, ChevronRight } from "lucide-react";
 
+const asset = (filename: string) => new URL(`../../public/${filename}`, import.meta.url).href;
+
 // ========== DONNÉES DES SERVICES AVEC IMAGES MULTIPLES ET AVIS ==========
 
 // Thèmes d'images pour varier l'affichage
 const themeImages = {
   transport: [
-    "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80",
-    "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80",
-    "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600&q=80",
-    "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&q=80",
+    asset("marché.jpg"),
+    asset("marché1.jpg"),
+    asset("marché2.jpg"),
+    asset("marché3.jpg"),
   ],
   guide: [
-    "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600&q=80",
-    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=80",
-    "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=600&q=80",
-    "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80",
+    asset("culture.jpg"),
+    asset("culture1.jpg"),
+    asset("culture2.jpg"),
+    asset("culture4.jpg"),
   ],
   maintenance: [
-    "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80",
-    "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=600&q=80",
-    "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80",
-    "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=600&q=80",
+    asset("artisanat.jpg"),
+    asset("artisanat1.jpg"),
+    asset("artisanat2.jpg"),
+    asset("artisanat3.jpg"),
   ],
   bienetre: [
-    "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80",
-    "https://images.unsplash.com/photo-1562322140-8baeececf3df?w=600&q=80",
-    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80",
-    "https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80",
+    asset("repas.jpg"),
+    asset("repas3.jpg"),
+    asset("repas4.jpg"),
+    asset("repas5.jpg"),
   ],
   cuisine: [
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",
-    "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=80",
-    "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=600&q=80",
-    "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80",
+    asset("formation cuisine.jpg"),
+    asset("formation cuisine1.jpg"),
+    asset("repas6.jpg"),
+    asset("repas7.jpg"),
   ],
   urgence: [
-    "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&q=80",
-    "https://images.unsplash.com/photo-1585844390744-0814f1c0d3b6?w=600&q=80",
-    "https://images.unsplash.com/photo-1583826152350-8fa20f074e63?w=600&q=80",
-    "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80",
+    asset("scrupture.jpg"),
+    asset("scrupture1.jpg"),
+    asset("pagne.jpg"),
+    asset("pagne1.jpg"),
   ],
   exclusive: [
-    "https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?w=600&q=80",
-    "https://images.unsplash.com/photo-1529982133729-91c5bbbaa70c?w=600&q=80",
-    "https://images.unsplash.com/photo-1452780212940-6f5c0d14d848?w=600&q=80",
-    "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80",
+    asset("tiserande.jpg"),
+    asset("yaourt.jpg"),
+    asset("pepas1.jpg"),
+    asset("repa13.jpg"),
   ],
 };
 
@@ -177,7 +179,7 @@ export default function Services() {
   const ServiceCard = ({ service }: { service: any }) => (
     <div className="group cursor-pointer bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1" onClick={() => setSelectedService(service)}>
       <div className="relative h-48 overflow-hidden">
-        <img src={service.images[0]} alt={service.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+        <img src={encodeURI(service.images[0])} alt={service.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
         <div className="absolute top-3 right-3 bg-white/90 backdrop-blur rounded-full px-2 py-1 text-xs font-semibold text-[#00c9a7]">{service.sousCategorie}</div>
         <div className="absolute bottom-3 left-3 bg-black/60 text-white text-xs px-2 py-1 rounded-full">{service.location}</div>
       </div>
@@ -237,11 +239,11 @@ export default function Services() {
               <div className="relative">
                 <div className="grid grid-cols-4 gap-2">
                   {service.images.map((img: string, idx: number) => (
-                    <img key={idx} src={img} alt={`Photo ${idx + 1}`} className="h-32 w-full rounded-xl object-cover cursor-pointer" onClick={() => setCurrentImage(idx)} />
+                    <img key={idx} src={encodeURI(img)} alt={`Photo ${idx + 1}`} className="h-32 w-full rounded-xl object-cover cursor-pointer" onClick={() => setCurrentImage(idx)} />
                   ))}
                 </div>
                 <div className="relative mt-2 overflow-hidden rounded-2xl">
-                  <img src={service.images[currentImage]} alt={service.title} className="w-full h-96 object-cover transition-all duration-300" />
+                  <img src={encodeURI(service.images[currentImage])} alt={service.title} className="w-full h-96 object-cover transition-all duration-300" />
                   {service.images.length > 1 && (<><button onClick={prevImage} className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur rounded-full p-2 hover:bg-white"><ChevronLeft className="w-6 h-6" /></button><button onClick={nextImage} className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur rounded-full p-2 hover:bg-white"><ChevronRight className="w-6 h-6" /></button></>)}
                 </div>
               </div>

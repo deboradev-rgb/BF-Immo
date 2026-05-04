@@ -30,7 +30,7 @@ export default function Layout() {
           </button>
 
           <nav className="hidden flex-1 justify-center gap-8 text-sm font-medium text-slate-700 md:flex">
-            <button onClick={() => navigate("/search")} className="transition-colors hover:text-slate-900">Logement</button>
+            <button onClick={() => navigate("/s/logements")} className="transition-colors hover:text-slate-900">Logement</button>
             <button onClick={() => navigate("/experience")} className="transition-colors hover:text-slate-900">Expériences</button>
             <button onClick={() => navigate("/service")} className="transition-colors hover:text-slate-900">Service</button>
           </nav>
@@ -49,9 +49,9 @@ export default function Layout() {
                 <div className="fixed inset-0 z-20" onClick={() => setMenuOpen(false)} />
                 <div className="absolute right-0 top-full z-30 mt-3 w-64 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
                   <div className="space-y-1 p-3">
-                    <button onClick={() => { setMenuOpen(false); navigate("/help"); }} className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">Centre d'aide</button>
+                    <button onClick={() => { setMenuOpen(false); navigate("/aide"); }} className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">Centre d'aide</button>
                     <button onClick={() => { setMenuOpen(false); navigate("/become-host"); }} className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">Devenir hôte</button>
-                    <button onClick={() => { setMenuOpen(false); navigate("/help"); }} className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">Trouver un co-hôte</button>
+                    <button onClick={() => { setMenuOpen(false); navigate("/aide"); }} className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">Trouver un co-hôte</button>
                     <button onClick={() => { setMenuOpen(false); navigate("/login"); }} className="w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-slate-700 hover:bg-slate-50">Se connecter / S'inscrire</button>
                   </div>
                 </div>

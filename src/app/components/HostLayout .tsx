@@ -8,15 +8,17 @@ export default function HostLayout() {
   const location = useLocation();
   const [activeTab, setActiveTab] = useState(() => {
     const path = location.pathname;
-    if (path.includes("/calendar")) return "calendar";
-    if (path.includes("/listings")) return "listings";
+    if (path.includes("/annonces")) return "listings";
+    if (path.includes("/calendrier")) return "calendar";
     if (path.includes("/messages")) return "messages";
+    if (path.includes("/reservations")) return "reservations";
     return "today";
   });
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
-    navigate(`/host-dashboard/${tab === "today" ? "" : tab}`);
+    const target = tab === "today" ? "tableau-de-bord" : tab;
+    navigate(`/hote/${target}`);
   };
 
   return (

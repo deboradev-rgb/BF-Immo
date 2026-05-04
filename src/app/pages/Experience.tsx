@@ -1,51 +1,51 @@
 import { useState } from "react";
 import { Search, Calendar, Users, X, Star, Heart } from "lucide-react";
 
+const asset = (filename: string) => new URL(`../../public/${filename}`, import.meta.url).href;
+
 // ========== DONNÉES DE BASE POUR GÉNÉRER DES IMAGES VARIÉES ==========
-// Ces URLs Unsplash sont des exemples (paysages, artisanat, culture, nature, cuisine).
-// Vous devez les remplacer par vos propres images libres de droits.
 const themeImages = {
   nature: [
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80",
-    "https://images.unsplash.com/photo-1478599818459-ff19f33b3b6e?w=600&q=80",
-    "https://images.unsplash.com/photo-1511432453867-c2b856e3c4e2?w=600&q=80",
-    "https://images.unsplash.com/photo-1530229540764-5f6ab595fdbe?w=600&q=80",
+    asset("oiseaux.jpg"),
+    asset("soleil.jpg"),
+    asset("pêche.jpg"),
+    asset("pêche1.jpg"),
   ],
   culture: [
-    "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=80",
-    "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&q=80",
-    "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&q=80",
-    "https://images.unsplash.com/photo-1490042950482-51ed0c1be2b7?w=600&q=80",
+    asset("culture.jpg"),
+    asset("culture1.jpg"),
+    asset("culture2.jpg"),
+    asset("culture4.jpg"),
   ],
   artisanat: [
-    "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=80",
-    "https://images.unsplash.com/photo-1490042950482-51ed0c1be2b7?w=600&q=80",
-    "https://images.unsplash.com/photo-1512446811631-90fa31c7b8e5?w=600&q=80",
-    "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&q=80",
+    asset("artisanat.jpg"),
+    asset("artisanat1.jpg"),
+    asset("artisanat2.jpg"),
+    asset("artisanat3.jpg"),
   ],
   cuisine: [
-    "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",
-    "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&q=80",
-    "https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=600&q=80",
-    "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=600&q=80",
+    asset("repas.jpg"),
+    asset("repas3.jpg"),
+    asset("repas4.jpg"),
+    asset("repas5.jpg"),
   ],
   aventure: [
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80",
-    "https://images.unsplash.com/photo-1478599818459-ff19f33b3b6e?w=600&q=80",
-    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80",
-    "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+    asset("pêche2.jpg"),
+    asset("pêche3.jpg"),
+    asset("pêche4.jpg"),
+    asset("pêche5.jpg"),
   ],
   musique: [
-    "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80",
-    "https://images.unsplash.com/photo-1512446811631-90fa31c7b8e5?w=600&q=80",
-    "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=600&q=80",
-    "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&q=80",
+    asset("danse.jpg"),
+    asset("sortie.jpg"),
+    asset("marché.jpg"),
+    asset("marché1.jpg"),
   ],
   plage: [
-    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80",
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=80",
-    "https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80",
-    "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600&q=80",
+    asset("soleil.jpg"),
+    asset("oiseaux.jpg"),
+    asset("pêche.jpg"),
+    asset("pêche1.jpg"),
   ],
 };
 
@@ -1185,7 +1185,7 @@ export default function Experiences() {
   const ExperienceCard = ({ exp, showLocation = true, onSelect }: { exp: any; showLocation?: boolean; onSelect?: () => void }) => (
     <div className="group cursor-pointer" onClick={onSelect}>
       <div className="relative overflow-hidden rounded-2xl">
-        <img src={exp.images[0]} alt={exp.title} className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" />
+        <img src={encodeURI(exp.images[0])} alt={exp.title} className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-105" />
         <button className="absolute top-4 right-4 p-2 rounded-full bg-white/80 hover:bg-white transition-colors">
           <Heart className="w-5 h-5" />
         </button>
@@ -1369,7 +1369,7 @@ export default function Experiences() {
                 {/* Galerie des 4 images */}
                 <div className="grid grid-cols-2 gap-2">
                   {selectedExperience.images.slice(0, 4).map((img: string, idx: number) => (
-                    <img key={idx} src={img} alt={`Photo ${idx + 1}`} className="h-40 w-full rounded-3xl object-cover" />
+                    <img key={idx} src={encodeURI(img)} alt={`Photo ${idx + 1}`} className="h-40 w-full rounded-3xl object-cover" />
                   ))}
                 </div>
                 <div>

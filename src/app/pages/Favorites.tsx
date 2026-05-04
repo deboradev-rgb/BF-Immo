@@ -51,7 +51,7 @@ export default function Favorites() {
               className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition-shadow"
             >
               <div
-                onClick={() => navigate(`/property/${property.id}`)}
+                onClick={() => navigate(`/annonce/${property.id}`)}
                 className="relative"
               >
                 <img
@@ -108,7 +108,7 @@ export default function Favorites() {
             Sauvegardez vos logements préférés pour les retrouver facilement
           </p>
           <button
-            onClick={() => navigate("/search")}
+            onClick={() => navigate("/s/logements")}
             className="bg-[#0F2940] text-white px-8 py-3 rounded-full hover:bg-[#1a3f5c] transition-colors"
           >
             Découvrir des logements
