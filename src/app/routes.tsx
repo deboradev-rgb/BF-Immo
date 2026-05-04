@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router";
 import Layout from "./components/Layout";
 import HostLayout from "./components/HostLayout ";
 import Home from "./pages/Home";
+import MobileHome from "./pages/MobileHome";
 import Search from "./pages/Search";
 import PropertyDetail from "./pages/PropertyDetail";
 import Booking from "./pages/Booking";
@@ -28,6 +29,10 @@ import NotFound from "./pages/NotFound";
 import Experience from "./pages/Experience";
 
 export const router = createBrowserRouter([
+  {
+    path: "/mobile",
+    element: <MobileHome />,
+  },
   {
     path: "/",
     element: <Layout />,
